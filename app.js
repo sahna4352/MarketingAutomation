@@ -53,9 +53,20 @@ function initials(name){return name.split(" ").map(x=>x[0]).slice(0,2).join("").
 function money(n){return "$"+Number(n).toLocaleString("en-US")}
 let currentPage="dashboard";
 const pageNames={dashboard:"Dashboard",campaigns:"Campaigns",templates:"Email templates",subscribers:"Subscribers",analytics:"Analytics",automation:"Automation",landing:"Landing pages",reports:"Reports"};
-function go(page){if(!pageNames[page])return;currentPage=page;$$(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("#pageCrumb").textContent=pageNames[page];$("#sidebar").classList.remove("open");render()}
+function go(page){if(!pageNames[page])return;currentPage=page;$$(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("#pageCrumb").textContent=pageNames[page];setSidebarOpen(false);render()}
 $$(".nav-link").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
-$("#mobileMenu").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
+function setSidebarOpen(open){
+  const sidebar=$("#sidebar");
+  const backdrop=$("#sidebarBackdrop");
+  sidebar.classList.toggle("open",open);
+  backdrop.classList.toggle("show",open);
+  $("#mobileMenu").setAttribute("aria-expanded",String(open));
+  document.body.style.overflow=open?"hidden":"";
+}
+$("#mobileMenu").addEventListener("click",()=>setSidebarOpen(!$("#sidebar").classList.contains("open")));
+$("#sidebarClose").addEventListener("click",()=>setSidebarOpen(false));
+$("#sidebarBackdrop").addEventListener("click",()=>setSidebarOpen(false));
+document.addEventListener("keydown",event=>{if(event.key==="Escape")setSidebarOpen(false)});
 $("#themeToggle").addEventListener("click",()=>{document.body.classList.toggle("dark");localStorage.setItem("mf_dark",document.body.classList.contains("dark"))});
 if(localStorage.getItem("mf_dark")==="true")document.body.classList.add("dark");
 $("#notificationButton").addEventListener("click",()=>toast("You're all caught up!"));
