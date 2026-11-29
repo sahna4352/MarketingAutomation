@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MarketingFlow - a frontend marketing automation dashboard.">
+  <title>MarketingFlow | Marketing Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="MarketingFlow home">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span>market<span class="brand-accent">flow</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+        <button class="nav-link" data-page="campaigns"><span class="nav-icon">✉</span>Campaigns <span class="nav-count" id="campaignNavCount">6</span></button>
+        <button class="nav-link" data-page="templates"><span class="nav-icon">▤</span>Email templates</button>
+        <button class="nav-link" data-page="subscribers"><span class="nav-icon">♙</span>Subscribers</button>
+        <button class="nav-link" data-page="analytics"><span class="nav-icon">◫</span>Analytics</button>
+        <div class="nav-divider"></div>
+        <div class="workspace-label">ENGAGEMENT</div>
+        <button class="nav-link" data-page="automation"><span class="nav-icon">⌘</span>Automation</button>
+        <button class="nav-link" data-page="landing"><span class="nav-icon">▣</span>Landing pages</button>
+        <button class="nav-link" data-page="reports"><span class="nav-icon">▧</span>Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <strong>Need a hand?</strong>
+          <p>Explore tips to get more from your campaigns.</p>
+          <button class="help-button" id="helpButton">Visit help center <span>↗</span></button>
+        </div>
+        <button class="profile-mini" id="profileButton">
+          <span class="avatar">SS</span>
+          <span class="profile-copy"><strong id="sidebarUserName">Sahna Sharma</strong><small>Workspace admin</small></span>
+          <span class="more-dots">···</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="pageCrumb">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <span class="date-label" id="todayLabel"></span>
+          <button class="icon-button" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+          <button class="icon-button notification-button" id="notificationButton" title="Notifications" aria-label="Notifications">♧<i></i></button>
+          <button class="top-avatar" id="topProfile">SS</button>
+        </div>
+      </header>
+      <section class="page-content" id="pageContent" aria-live="polite"></section>
+      <footer class="footer">© 2026 MarketingFlow <span>Built for smarter customer connections.</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><p class="eyebrow" id="modalEyebrow">MARKETINGFLOW</p><h2 id="modalTitle">Create campaign</h2></div><button class="close-modal" id="closeModal" aria-label="Close">×</button></div>
+      <div id="modalBody"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
